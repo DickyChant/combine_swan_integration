@@ -25,6 +25,8 @@ Environment overrides:
   COMBINE_SWAN_SOURCE       Combine Git URL or local repository path.
   COMBINE_SWAN_BUILD_JOBS   Number of parallel scram build jobs.
   COMBINE_SWAN_AREA         CMSSW installation path.
+  COMBINE_SWAN_JUPYTER_DATA_DIR
+                            Persistent writable Jupyter data directory.
 USAGE
 }
 

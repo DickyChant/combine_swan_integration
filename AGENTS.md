@@ -13,6 +13,9 @@ This repository provides a CERN SWAN integration for the CMS Combine tool.
   reintroduce the JupyROOT capture hook without an executable notebook test.
 - Clear inherited `PYTHONHOME` and `PYTHONPATH` before invoking CMS/SCRAM
   tooling; SWAN's LCG Python prefix is not compatible with CMSSW's Python.
+- Install the kernelspec in the persistent CERNBox Jupyter data directory and
+  expose it through `JUPYTER_PATH`; do not replace SWAN's LCG
+  `JUPYTER_DATA_DIR` in the parent server.
 - Shell scripts must be idempotent, fail with a useful message, and preserve the
   caller's working directory when sourced.
 
