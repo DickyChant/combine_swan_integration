@@ -32,15 +32,26 @@ and uses `el9_amd64_gcc13`.
    The first clean build can take several minutes. Keep the SWAN terminal open
    until the final `Installation complete` message appears.
 
-4. Open `notebooks/Combine_SWAN_smoke_test.ipynb` and select:
+4. End the current SWAN session. In the SWAN session configuration, set the
+   **Environment script** to this checkout's persistent path:
+
+   ```text
+   $CERNBOX_HOME/combine_swan_integration/swan_env.sh
+   ```
+
+   Then start a new session. This adds the CERNBox kernelspec directory to the
+   Jupyter server's discovery path without loading CMSSW into the server.
+
+5. Open `notebooks/Combine_SWAN_smoke_test.ipynb` and select:
 
    ```text
    Python 3 (CMSSW_16_0_0 + Combine v11.0.0)
    ```
 
-If the kernel does not appear immediately, refresh JupyterLab. Rerun
-`./scripts/install_kernel.sh` whenever the repository is moved to another
-path, because the kernelspec records the kernel launcher's absolute path.
+If the kernel does not appear, confirm that the restarted session uses
+`swan_env.sh` as its Environment script. Rerun `./scripts/install_kernel.sh`
+whenever the repository is moved to another path, because the kernelspec
+records the kernel launcher's absolute path.
 
 ## Optional SWAN environment script
 
@@ -55,8 +66,10 @@ For example, if SWAN placed the project at the usual location:
 $CERNBOX_HOME/SWAN_projects/combine_swan_integration/swan_env.sh
 ```
 
-The dedicated kernel still performs the CMSSW activation. This isolation is
-intentional.
+The script also adds `$CERNBOX_HOME/.local/share/jupyter` to `JUPYTER_PATH` so
+the SWAN server can discover the installed Combine kernel. It deliberately
+preserves the LCG stack's `JUPYTER_DATA_DIR`. The dedicated kernel still
+performs the CMSSW activation; this isolation is intentional.
 
 ## Terminal use
 
@@ -122,6 +135,19 @@ SWAN exports `PYTHONHOME` and sometimes `PYTHONPATH` for the selected LCG
 Python stack. The installer and CMSSW activation explicitly clear those values
 before invoking CMS/SCRAM tools, preventing an LCG Python prefix from being
 applied to CMSSW's Python interpreter.
+
+If kernel installation fails with a read-only path under `/cvmfs`, update and
+rerun only the idempotent kernel-registration step:
+
+```bash
+git pull --ff-only
+./scripts/install_kernel.sh
+```
+
+The installer writes the kernelspec to
+`$CERNBOX_HOME/.local/share/jupyter/kernels/combine-v11`. A running SWAN server
+cannot inherit a new discovery path from a terminal, so end the current session
+and start a new one with `swan_env.sh` configured as its Environment script.
 
 ## JMEDAS relationship
 

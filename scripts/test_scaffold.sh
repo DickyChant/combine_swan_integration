@@ -24,10 +24,19 @@ grep -Fq 'unset PYTHONHOME' "${combine_swan_root}/install.sh"
 grep -Fq 'unset PYTHONPATH' "${combine_swan_root}/install.sh"
 grep -Fq 'unset PYTHONHOME' "${combine_swan_root}/activate.sh"
 grep -Fq 'unset PYTHONPATH' "${combine_swan_root}/activate.sh"
+grep -Fq 'CERNBOX_HOME' "${combine_swan_root}/scripts/install_kernel.sh"
+grep -Fq 'JUPYTER_DATA_DIR="${kernel_data_dir}"' \
+  "${combine_swan_root}/scripts/install_kernel.sh"
+grep -Fq 'export JUPYTER_PATH=' "${combine_swan_root}/swan_env.sh"
 
 if grep -Fq 'source "${_combine_swan_root}/activate.sh"' \
   "${combine_swan_root}/swan_env.sh"; then
   printf 'swan_env.sh must not activate CMSSW in the notebook server.\n' >&2
+  exit 1
+fi
+
+if grep -Fq 'export JUPYTER_DATA_DIR=' "${combine_swan_root}/swan_env.sh"; then
+  printf 'swan_env.sh must preserve the LCG JUPYTER_DATA_DIR setting.\n' >&2
   exit 1
 fi
 
