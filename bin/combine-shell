@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+combine_swan_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+# shellcheck source=../activate.sh
+source "${combine_swan_root}/activate.sh"
+
+if [[ "$#" -gt 0 ]]; then
+  exec "$@"
+fi
+
+exec "${SHELL:-/bin/bash}" -i

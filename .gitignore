@@ -1,0 +1,8 @@
+/CMSSW_*/
+/.runtime/
+/.ipynb_checkpoints/
+/**/.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.root
+combine_logger.out

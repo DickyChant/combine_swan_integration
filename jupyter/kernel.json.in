@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "@KERNEL_LAUNCHER@",
+    "-f",
+    "{connection_file}"
+  ],
+  "display_name": "Python 3 (CMSSW_16_0_0 + Combine v11.0.0)",
+  "language": "python",
+  "metadata": {
+    "debugger": true
+  }
+}
