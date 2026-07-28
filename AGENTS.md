@@ -11,6 +11,8 @@ This repository provides a CERN SWAN integration for the CMS Combine tool.
   server. The dedicated kernel loads CMSSW only in the kernel process.
 - The kernel bootstrap must preload CMSSW PyROOT before IPython starts; do not
   reintroduce the JupyROOT capture hook without an executable notebook test.
+- Clear inherited `PYTHONHOME` and `PYTHONPATH` before invoking CMS/SCRAM
+  tooling; SWAN's LCG Python prefix is not compatible with CMSSW's Python.
 - Shell scripts must be idempotent, fail with a useful message, and preserve the
   caller's working directory when sourced.
 

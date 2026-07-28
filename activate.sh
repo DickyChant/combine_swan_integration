@@ -25,6 +25,12 @@ if [[ ! -d "${_combine_swan_area}/src" ]]; then
   return 1
 fi
 
+# Drop the parent SWAN/LCG Python prefix before asking SCRAM for the CMSSW
+# runtime. This script is sourced only when the caller intentionally switches
+# from SWAN's Python environment to CMSSW's Python environment.
+unset PYTHONHOME
+unset PYTHONPATH
+
 # shellcheck disable=SC1091
 source "${_combine_swan_cmsset}"
 export SCRAM_ARCH="${COMBINE_SWAN_SCRAM_ARCH}"
