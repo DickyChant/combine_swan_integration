@@ -20,6 +20,10 @@ python3 -m py_compile \
 grep -Fq 'CMSSW_16_0_0' "${combine_swan_root}/config/defaults.sh"
 grep -Fq 'v11.0.0' "${combine_swan_root}/config/defaults.sh"
 grep -Fq 'el9_amd64_gcc13' "${combine_swan_root}/config/defaults.sh"
+grep -Fq 'unset PYTHONHOME' "${combine_swan_root}/install.sh"
+grep -Fq 'unset PYTHONPATH' "${combine_swan_root}/install.sh"
+grep -Fq 'unset PYTHONHOME' "${combine_swan_root}/activate.sh"
+grep -Fq 'unset PYTHONPATH' "${combine_swan_root}/activate.sh"
 
 if grep -Fq 'source "${_combine_swan_root}/activate.sh"' \
   "${combine_swan_root}/swan_env.sh"; then

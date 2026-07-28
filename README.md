@@ -102,6 +102,27 @@ For an offline/local source checkout, override the clone source:
 COMBINE_SWAN_SOURCE=/absolute/path/to/HiggsAnalysis-CombinedLimit ./install.sh
 ```
 
+## Troubleshooting
+
+If an older checkout fails during `Creating CMSSW_16_0_0` with:
+
+```text
+Fatal Python error: init_fs_encoding
+ModuleNotFoundError: No module named 'encodings'
+```
+
+update the project and rerun the installer:
+
+```bash
+git pull --ff-only
+./install.sh
+```
+
+SWAN exports `PYTHONHOME` and sometimes `PYTHONPATH` for the selected LCG
+Python stack. The installer and CMSSW activation explicitly clear those values
+before invoking CMS/SCRAM tools, preventing an LCG Python prefix from being
+applied to CMSSW's Python interpreter.
+
 ## JMEDAS relationship
 
 The inspected JMEDAS notebooks are Coffea/NanoAOD exercises using a normal

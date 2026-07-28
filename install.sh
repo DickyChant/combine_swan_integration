@@ -61,6 +61,13 @@ if [[ ! -r "${combine_swan_cmsset}" ]]; then
   exit 1
 fi
 
+# SWAN's selected LCG stack exports PYTHONHOME/PYTHONPATH for its own Python.
+# SCRAM may invoke /usr/bin/python3 while creating a CMSSW project; inheriting
+# an LCG Python prefix from a different version makes that interpreter fail
+# before it can import even the standard-library encodings module.
+unset PYTHONHOME
+unset PYTHONPATH
+
 # shellcheck disable=SC1091
 source "${combine_swan_cmsset}"
 export SCRAM_ARCH="${COMBINE_SWAN_SCRAM_ARCH}"
