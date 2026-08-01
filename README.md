@@ -1,9 +1,16 @@
 # Combine v11 in CERN SWAN
 
+[![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-087a9a)](https://dickychant.github.io/combine_swan_integration/)
+[![Scaffold checks](https://github.com/DickyChant/combine_swan_integration/actions/workflows/scaffold.yml/badge.svg)](https://github.com/DickyChant/combine_swan_integration/actions/workflows/scaffold.yml)
+
 This repository installs the CMS Combine **v11.0.0** recommended release inside
 **CMSSW_16_0_0** and exposes it as a dedicated Python kernel in CERN SWAN. The
 real CMSSW area lives inside the repository folder as `CMSSW_16_0_0/` and is
 ignored by Git.
+
+The complete setup, usage, architecture, validation, and troubleshooting guide
+is published at
+[`dickychant.github.io/combine_swan_integration`](https://dickychant.github.io/combine_swan_integration/).
 
 The setup follows the
 [Combine v11 recommended CMSSW recipe](https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/v11.0.0/#combine-v11-recommended-version)

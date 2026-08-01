@@ -1,10 +1,14 @@
 /CMSSW_*/
 /.runtime/
+/site/
 /.ipynb_checkpoints/
 /**/.ipynb_checkpoints/
 .sys.*
 AGENTS.md
 CLAUDE.md
+.agents/
+.codex/
+.claude/
 __pycache__/
 *.py[cod]
 *.root

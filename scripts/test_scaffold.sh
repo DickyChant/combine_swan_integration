@@ -24,10 +24,18 @@ grep -Fq 'el9_amd64_gcc13' "${combine_swan_root}/config/defaults.sh"
 grep -Fxq '.sys.*' "${combine_swan_root}/.gitignore"
 grep -Fxq 'AGENTS.md' "${combine_swan_root}/.gitignore"
 grep -Fxq 'CLAUDE.md' "${combine_swan_root}/.gitignore"
+grep -Fxq '.agents/' "${combine_swan_root}/.gitignore"
+grep -Fxq '.codex/' "${combine_swan_root}/.gitignore"
+grep -Fxq '.claude/' "${combine_swan_root}/.gitignore"
+grep -Fxq '/site/' "${combine_swan_root}/.gitignore"
 git -C "${combine_swan_root}" check-ignore --quiet --no-index \
   'notebooks/.sys.v#.Combine_SWAN_smoke_test.ipynb/lock'
 git -C "${combine_swan_root}" check-ignore --quiet --no-index 'AGENTS.md'
 git -C "${combine_swan_root}" check-ignore --quiet --no-index 'CLAUDE.md'
+git -C "${combine_swan_root}" check-ignore --quiet --no-index '.agents/state.json'
+git -C "${combine_swan_root}" check-ignore --quiet --no-index '.codex/config.toml'
+git -C "${combine_swan_root}" check-ignore --quiet --no-index '.claude/settings.json'
+git -C "${combine_swan_root}" check-ignore --quiet --no-index 'site/index.html'
 grep -Fq 'unset PYTHONHOME' "${combine_swan_root}/install.sh"
 grep -Fq 'unset PYTHONPATH' "${combine_swan_root}/install.sh"
 grep -Fq 'unset PYTHONHOME' "${combine_swan_root}/activate.sh"
