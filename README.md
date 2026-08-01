@@ -32,15 +32,20 @@ and uses `el9_amd64_gcc13`.
    The first clean build can take several minutes. Keep the SWAN terminal open
    until the final `Installation complete` message appears.
 
-4. End the current SWAN session. In the SWAN session configuration, set the
+4. Refresh JupyterLab after the installer finishes. The installer stages the
+   kernel in the current SWAN server's session-local registry as well as keeping
+   a persistent copy in CERNBox.
+
+   For future SWAN sessions, set the session configuration's
    **Environment script** to this checkout's persistent path:
 
    ```text
    $CERNBOX_HOME/combine_swan_integration/swan_env.sh
    ```
 
-   Then start a new session. This adds the CERNBox kernelspec directory to the
-   Jupyter server's discovery path without loading CMSSW into the server.
+   SWAN recreates its server-visible kernelspec registry under the session-local
+   `/home/$USER` on every start; `swan_env.sh` stages the Combine kernelspec
+   there without loading CMSSW into the server.
 
 5. Open `notebooks/Combine_SWAN_smoke_test.ipynb` and select:
 
@@ -48,10 +53,11 @@ and uses `el9_amd64_gcc13`.
    Python 3 (CMSSW_16_0_0 + Combine v11.0.0)
    ```
 
-If the kernel does not appear, confirm that the restarted session uses
-`swan_env.sh` as its Environment script. Rerun `./scripts/install_kernel.sh`
-whenever the repository is moved to another path, because the kernelspec
-records the kernel launcher's absolute path.
+If the kernel does not appear after a refresh, rerun
+`./scripts/install_kernel.sh` and reopen the kernel picker. For later sessions,
+confirm that `swan_env.sh` is configured as the Environment script. Also rerun
+the registration script whenever the repository is moved, because the
+kernelspec records the kernel launcher's absolute path.
 
 ## Optional SWAN environment script
 
@@ -66,10 +72,10 @@ For example, if SWAN placed the project at the usual location:
 $CERNBOX_HOME/SWAN_projects/combine_swan_integration/swan_env.sh
 ```
 
-The script also adds `$CERNBOX_HOME/.local/share/jupyter` to `JUPYTER_PATH` so
-the SWAN server can discover the installed Combine kernel. It deliberately
-preserves the LCG stack's `JUPYTER_DATA_DIR`. The dedicated kernel still
-performs the CMSSW activation; this isolation is intentional.
+The script stages the Combine kernelspec in SWAN's exported, session-local
+`KERNEL_DIR`. It deliberately preserves the server's `JUPYTER_PATH` and
+`JUPYTER_DATA_DIR`. The dedicated kernel still performs the CMSSW activation;
+this isolation is intentional.
 
 ## Terminal use
 
@@ -144,10 +150,14 @@ git pull --ff-only
 ./scripts/install_kernel.sh
 ```
 
-The installer writes the kernelspec to
-`$CERNBOX_HOME/.local/share/jupyter/kernels/combine-v11`. A running SWAN server
-cannot inherit a new discovery path from a terminal, so end the current session
-and start a new one with `swan_env.sh` configured as its Environment script.
+The installer keeps a persistent kernelspec at
+`$CERNBOX_HOME/.local/share/jupyter/kernels/combine-v11`, while `swan_env.sh`
+copies a server-visible kernelspec into SWAN's session-local `KERNEL_DIR` before
+the server starts. A terminal's `jupyter kernelspec list` can see the persistent
+copy even when the running server cannot. In an already-running session,
+rerunning `./scripts/install_kernel.sh` stages the kernel directly in the
+server's registry; if the picker remains cached, start a new session with
+`swan_env.sh` configured as its Environment script.
 
 ## JMEDAS relationship
 
@@ -172,6 +182,7 @@ notebooks/                   SWAN validation notebook
 scripts/check_setup.sh       installed-runtime validation
 scripts/install_kernel.sh    persistent user kernelspec installation
 scripts/kernel_bootstrap.py  PyROOT-safe ipykernel startup
+scripts/render_kernel.py     absolute-path kernelspec renderer
 scripts/smoke_test.py        end-to-end Combine test
 swan_env.sh                  safe optional SWAN session hook
 CMSSW_16_0_0/               generated installation, ignored by Git

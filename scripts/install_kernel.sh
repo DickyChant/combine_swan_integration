@@ -25,19 +25,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
-python3 - "${kernel_template}" "${kernel_stage}/kernel.json" "${kernel_launcher}" <<'PY'
-import json
-import pathlib
-import sys
-
-source = pathlib.Path(sys.argv[1])
-destination = pathlib.Path(sys.argv[2])
-launcher = sys.argv[3]
-
-payload = json.loads(source.read_text(encoding="utf-8"))
-payload["argv"][0] = launcher
-destination.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-PY
+python3 "${combine_swan_root}/scripts/render_kernel.py" \
+  "${kernel_template}" \
+  "${kernel_stage}/kernel.json" \
+  "${kernel_launcher}"
 
 mkdir -p "${kernel_data_dir}"
 JUPYTER_DATA_DIR="${kernel_data_dir}" jupyter kernelspec install \
@@ -48,4 +39,12 @@ JUPYTER_DATA_DIR="${kernel_data_dir}" jupyter kernelspec install \
 
 printf 'Installed kernel: combine-v11\n'
 printf 'Kernel directory: %s/kernels/combine-v11\n' "${kernel_data_dir}"
+
+if [[ -n "${KERNEL_DIR:-}" && -n "${SWAN_ENV_FILE:-}" ]]; then
+  session_kernel_dir="${KERNEL_DIR}/combine-v11"
+  mkdir -p "${session_kernel_dir}"
+  cp "${kernel_stage}/kernel.json" "${session_kernel_dir}/kernel.json"
+  printf 'SWAN session kernel: %s/kernel.json\n' "${session_kernel_dir}"
+fi
+
 printf 'Launcher: %s\n' "${kernel_launcher}"
