@@ -3,6 +3,8 @@
 /.ipynb_checkpoints/
 /**/.ipynb_checkpoints/
 .sys.*
+AGENTS.md
+CLAUDE.md
 __pycache__/
 *.py[cod]
 *.root
