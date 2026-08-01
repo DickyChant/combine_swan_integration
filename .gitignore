@@ -2,6 +2,7 @@
 /.runtime/
 /.ipynb_checkpoints/
 /**/.ipynb_checkpoints/
+.sys.*
 __pycache__/
 *.py[cod]
 *.root

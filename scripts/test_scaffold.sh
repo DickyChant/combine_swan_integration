@@ -21,6 +21,9 @@ python3 -m py_compile \
 grep -Fq 'CMSSW_16_0_0' "${combine_swan_root}/config/defaults.sh"
 grep -Fq 'v11.0.0' "${combine_swan_root}/config/defaults.sh"
 grep -Fq 'el9_amd64_gcc13' "${combine_swan_root}/config/defaults.sh"
+grep -Fxq '.sys.*' "${combine_swan_root}/.gitignore"
+git -C "${combine_swan_root}" check-ignore --quiet --no-index \
+  'notebooks/.sys.v#.Combine_SWAN_smoke_test.ipynb/lock'
 grep -Fq 'unset PYTHONHOME' "${combine_swan_root}/install.sh"
 grep -Fq 'unset PYTHONPATH' "${combine_swan_root}/install.sh"
 grep -Fq 'unset PYTHONHOME' "${combine_swan_root}/activate.sh"
