@@ -6,7 +6,8 @@ This repository provides a CERN SWAN integration for the CMS Combine tool.
 
 - Keep the recommended release pins in `config/defaults.sh`.
 - Keep the generated CMSSW area inside this repository and ignored by Git.
-- Do not add generated CMSSW files, ROOT output, or notebook checkpoints.
+- Do not add generated CMSSW files, ROOT output, notebook checkpoints, or EOS
+  `.sys.*` version/lock artifacts.
 - `swan_env.sh` must not load the full CMSSW runtime into the SWAN notebook
   server. The dedicated kernel loads CMSSW only in the kernel process.
 - The kernel bootstrap must preload CMSSW PyROOT before IPython starts; do not
